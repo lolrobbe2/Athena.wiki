@@ -1,4 +1,4 @@
 * [Home](Home)
-* [Streams](Streams)
-  * [fileStreamReader](fileStreamReader)
-  * [fileStreamWriter](fileStreamWriter)
+* [Streams](streams) 
+  * ⮞ [fileStreamReader](fileStreamReader)
+  * ⮞ [fileStreamWriter](fileStreamWriter)
