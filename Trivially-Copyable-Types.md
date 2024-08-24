@@ -95,7 +95,7 @@ struct MyStructV2 {
 In this example, `MyStructV2` extends `MyStructV1` by adding a new member. To maintain compatibility:
 
 - **Serialization**: Ensure that the code handling serialization writes and reads all existing members in the expected order.
-- **Deserialization**: When deserializing data written by `MyStructV1`, the new member `extraValue` should be initialized with a default value or handled appropriately.
+- **Deserialization**: When deserializing data written by `MyStructV1`, the new member `extraValue` should be initialized with a default value or handled appropriately. this is automaticly done by the [`fileStreamReader`](fileStreamReader)
 
 ## Conclusion
 
