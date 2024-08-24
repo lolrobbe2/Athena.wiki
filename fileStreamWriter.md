@@ -140,3 +140,6 @@ int main()
     writer.flush();
 }
 ```
+---
+
+The `fileStreamWriter` class is an essential part of the Athena library's file handling capabilities, offering efficient and flexible options for writing binary data to complex, multi-section files.
