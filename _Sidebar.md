@@ -2,3 +2,4 @@
 * [Streams](streams) 
   * [fileStreamReader](fileStreamReader)
   * [fileStreamWriter](fileStreamWriter)
+* [Trivially Copyable Types](Trivially-Copyable-Types)
