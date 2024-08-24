@@ -25,7 +25,7 @@ Athena allows you to:
 ## Documentation
 
 - [Build Instructions](build.md): How to build Athena from source.
-- [File Stream Writer/Reader](Streams): Examples for using [`fileStreamWriter`](fileStreamWriter) and [`fileStreamReader`](fileStreamReader). Note that `fileStreamReader` decompresses each section only when it is first accessed.
+- [File Stream Writer/Reader](Streams): Examples for using [`fileStreamWriter`](fileStreamWriter) and [`fileStreamReader`](fileStreamReader). Note that [`fileStreamReader`](fileStreamReader) decompresses each section only when it is first accessed.
 - [Trivially Copyable Types](#trivially-copyable-structs-and-classes): Learn about trivially copyable structs and classes and how they ensure compatibility.
 
 ## Contributing
