@@ -34,6 +34,6 @@ We welcome contributions to Athena! If you have suggestions or improvements, ple
 
 ## Support
 
-If you encounter any issues or have questions, feel free to open an issue in the [GitHub repository](https://github.com/your-repository).
+If you encounter any issues or have questions, feel free to open an issue in the [GitHub repository](https://github.com/lolrobbe2/Athena/issues).
 
 Thank you for using Athena!
