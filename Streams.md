@@ -6,7 +6,7 @@ Athena provides various stream classes for reading from and writing to binary da
 
 The `streamReader` class serves as the base class for reading binary data from different sources. It provides the foundational operations needed to read and manage binary data streams. Derived classes, like `fileStreamReader`, implement specific reading mechanisms tailored to different sources.
 
-### fileStreamReader
+### [fileStreamReader](fileStreamReader)
 
 `fileStreamReader` is a specialized class derived from `streamReader` designed for reading binary data from files. This class provides various functionalities to efficiently handle and navigate through different sections of a binary file.
 
@@ -22,7 +22,7 @@ Key features include:
 
 The `streamWriter` class is the base class for writing binary data to different destinations. It provides essential methods for writing and managing binary data streams. Currently, file-based writing is supported through its derived class, `fileStreamWriter`.
 
-### fileStreamWriter
+### [fileStreamWriter](fileStreamWriter)
 
 `fileStreamWriter` is a specialized class derived from `streamWriter`, designed for writing binary data to files. It offers a structured approach to file I/O, allowing data to be organized into separate sections that can be navigated and managed independently.
 
