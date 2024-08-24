@@ -30,7 +30,7 @@ The `fileStreamWriter` class in the Athena library is designed for writing data 
 - **`template<typename T> void writeArray(const std::vector<T>& vector)`**: Writes an array (vector) of objects of type `T` to the current section. Each element is serialized using the `writeArray` method of the `buffer` class.
 - **`compressedBuffer flush()`**: Finalizes the current section and flushes any remaining data to the file. Returns a `compressedBuffer` containing the compressed data.
 
-## Handling Non-Trivially Copyable Types
+## Handling Non-[Trivially Copyable Types](Trivially-Copyable-Types)
 
 For types that are not trivially copyable (e.g., `std::string`), you need to provide a custom serialization function. The function should have the following signature:
 
