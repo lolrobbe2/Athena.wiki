@@ -23,6 +23,8 @@ The `fileStreamReader` class is a specialized reader in the Athena library, desi
 
 ## Methods
 
+### Stream Management
+
 - **`bool isStreamGood() const`**
   - Checks if the stream is in a good state for reading operations.
 
@@ -31,6 +33,8 @@ The `fileStreamReader` class is a specialized reader in the Athena library, desi
 
 - **`void setStreamPosition(size_t index)`**
   - Sets the current stream position to the specified index.
+
+### Section Management
 
 - **`void previousStreamSection()`**
   - Moves the section pointer to the previous section.
@@ -41,6 +45,8 @@ The `fileStreamReader` class is a specialized reader in the Athena library, desi
 - **`size_t getStreamSectionCount() const`**
   - Returns the total number of sections in the file.
 
+### Data Reading
+
 - **`const char* readData(size_t size)`**
   - Reads raw data of the specified size from the current section.
 
@@ -50,6 +56,16 @@ The `fileStreamReader` class is a specialized reader in the Athena library, desi
 - **`template<typename T> std::vector<T>& readArray()`**
   - Reads an array of objects of type `T` from the current section.
 
+## Handling Non-[Trivially Copyable Types](Trivially-Copyable-Types)
+
+For types that are not trivially copyable (e.g., `std::string`), you need to provide a custom deserialization function. The function should have the following signature:
+
+```cpp
+template<typename T>
+static T& deserialize(athena::buffer* buf);
+```
+
+the responsibility of **COMPATIBILTY** in this case falls upon the user not the library!
 ## Examples
 
 ### Reading Objects from a File
@@ -160,6 +176,51 @@ int main()
 }
 ```
 
+### Deserializing non trivial objects
+```cpp
+#include <athena.h>
+#include <string>
+
+// Define a struct with non-trivially copyable types
+struct MyStruct 
+{
+    int id;
+    float value;
+    std::string name; // Non-trivially copyable
+
+    // Deserialization function for MyStruct
+    static MyStruct deserialize(athena::buffer* buf) 
+    {
+        MyStruct obj;
+        obj.id = *reinterpret_cast<const int*>(buf->readData(sizeof(obj.id))); // Read integer
+        obj.value = *reinterpret_cast<const float*>(buf->readData(sizeof(obj.value))); // Read float
+
+        size_t nameLength;
+        buf->readData(reinterpret_cast<char*>(&nameLength), sizeof(nameLength)); // Read length of the string
+        obj.name.resize(nameLength);
+        buf->readData(&obj.name[0], nameLength); // Read string data
+
+        return obj;
+    }
+};
+
+int main()
+{
+    // Define the path to the file
+    std::filesystem::path path = "data.bin";
+
+    // Create a fileStreamReader
+    athena::fileStreamReader reader(path);
+
+    // Read the object from the file
+    MyStruct readData = reader->readObject<MyStruct>()
+
+    // Output the read data
+    std::cout << "ID: " << readData.id << std::endl;
+    std::cout << "Value: " << readData.value << std::endl;
+    std::cout << "Name: " << readData.name << std::endl;
+}
+```
 ---
 
 The `fileStreamReader` class is an essential part of the Athena library's file handling capabilities, offering efficient and flexible options for reading binary data from complex, multi-section files.
