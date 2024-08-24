@@ -112,13 +112,13 @@ struct MyStruct
     std::string name; // Non-trivially copyable
 
     // Serialization function for MyStruct
-    void serialize(athena::buffer* buf) const {
-        buf->writeData(reinterpret_cast<const char*>(&id), sizeof(id)); // Write integer
-        buf->writeData(reinterpret_cast<const char*>(&value), sizeof(value)); // Write float
+    static void serialize(athena::buffer* buf,const MyStruct& data) const {
+        buf->writeData(reinterpret_cast<const char*>(&data.id), sizeof(data.id)); // Write integer
+        buf->writeData(reinterpret_cast<const char*>(&data.value), sizeof(data.value)); // Write float
 
-        size_t nameLength = name.size();
+        size_t nameLength = data.name.size();
         buf->writeData(reinterpret_cast<const char*>(&nameLength), sizeof(nameLength)); // Write length of the string
-        buf->writeData(name.data(), nameLength); // Write string data
+        buf->writeData(data.name.data(), nameLength); // Write string data
     }
 };
 
